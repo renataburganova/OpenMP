@@ -1,0 +1,33 @@
+cmake_minimum_required(VERSION 3.21)
+project(OpenMP_Lab)
+
+set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+find_package(OpenMP REQUIRED)
+if(OpenMP_CXX_FOUND)
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${OpenMP_CXX_FLAGS}")
+endif()
+
+set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} -O2")
+set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} -O0 -g")
+
+add_executable(task1 task1.cpp)
+add_executable(task2 task2.cpp)
+add_executable(task3 task3.cpp)
+add_executable(task4 task4.cpp)
+add_executable(task5 task5.cpp)
+add_executable(task6 task6.cpp)
+add_executable(task7 task7.cpp)
+add_executable(task8 task8.cpp)
+add_executable(task9 task9.cpp)
+
+target_link_libraries(task1 OpenMP::OpenMP_CXX)
+target_link_libraries(task2 OpenMP::OpenMP_CXX)
+target_link_libraries(task3 OpenMP::OpenMP_CXX)
+target_link_libraries(task4 OpenMP::OpenMP_CXX)
+target_link_libraries(task5 OpenMP::OpenMP_CXX)
+target_link_libraries(task6 OpenMP::OpenMP_CXX)
+target_link_libraries(task7 OpenMP::OpenMP_CXX)
+target_link_libraries(task8 OpenMP::OpenMP_CXX)
+target_link_libraries(task9 OpenMP::OpenMP_CXX)
